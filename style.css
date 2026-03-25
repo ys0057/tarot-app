@@ -1,0 +1,363 @@
+:root {
+    --bg-dark: #0a0616;
+    --primary-glow: #8750f7;
+    --secondary-glow: #d4af37;
+    --text-primary: #f0e6ff;
+    --text-dark: #b392e6;
+    --glass-bg: rgba(22, 12, 40, 0.6);
+    --glass-border: rgba(135, 80, 247, 0.3);
+    --card-bg: linear-gradient(145deg, #1c0f33 0%, #0d061c 100%);
+    --card-border: #d4af37;
+    --panel-radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Noto Serif TC', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* --- Background Effects --- */
+.stars, .twinkling, .clouds {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: -1;
+}
+
+.stars {
+    background: #000 url('https://www.transparenttextures.com/patterns/stardust.png') repeat top center;
+}
+
+.twinkling {
+    background: transparent url('https://www.transparenttextures.com/patterns/twinkle-twinkle.png') repeat top center;
+    animation: move-twink-back 200s linear infinite;
+}
+
+@keyframes move-twink-back {
+    from {background-position: 0 0;}
+    to {background-position: -10000px 5000px;}
+}
+
+/* --- Container & Typography --- */
+.container {
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem;
+    margin: 2rem;
+    border-radius: var(--panel-radius);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(135, 80, 247, 0.2);
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: var(--secondary-glow);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-dark);
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* --- Steps Control --- */
+.step {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    flex: 1;
+    flex-direction: column;
+}
+
+.step.active {
+    display: flex;
+    opacity: 1;
+    animation: fadeIn 0.6s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Step 1: Input --- */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+}
+
+.input-group label {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-glow);
+    text-align: center;
+}
+
+textarea {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 1rem;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: inherit;
+    resize: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 12px rgba(135, 80, 247, 0.4);
+}
+
+.btn-mystic {
+    background: linear-gradient(90deg, #4b2075 0%, #8750f7 100%);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 4px 15px rgba(135, 80, 247, 0.4);
+}
+
+.btn-mystic:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(135, 80, 247, 0.6);
+    background: linear-gradient(90deg, #5b288e 0%, #9865fb 100%);
+}
+
+.btn-mystic.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+}
+.btn-mystic.secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Step 2: Draw Cards --- */
+.instruction {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+.instruction span {
+    color: var(--secondary-glow);
+    font-weight: 600;
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 2rem;
+}
+
+.card {
+    width: 60px;
+    height: 100px;
+    background: var(--card-bg);
+    border: 1px solid var(--text-dark);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 8px);
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary-glow);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.card.selected {
+    border-color: var(--primary-glow);
+    box-shadow: 0 0 15px var(--primary-glow);
+    transform: translateY(-15px) scale(1.05);
+    pointer-events: none;
+    opacity: 0.6;
+}
+.card.picked-display {
+    pointer-events: none;
+}
+
+/* --- Step 3: Analysis Result --- */
+.reading-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.user-q-display {
+    font-style: italic;
+    color: var(--text-dark);
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(0,0,0,0.2);
+    border-radius: 4px;
+    border-left: 3px solid var(--primary-glow);
+}
+
+.cards-result-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+.result-card-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.result-card {
+    width: 100px;
+    height: 160px;
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(20px) rotateY(180deg);
+    animation: revealCard 0.8s forwards;
+    transition: transform 0.5s;
+}
+
+.result-card:hover {
+    transform: scale(1.05) rotateY(0deg);
+}
+
+@keyframes revealCard {
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateY(0deg);
+    }
+}
+
+.result-card-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: #fff;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.result-card-position {
+    font-size: 0.8rem;
+    color: var(--secondary-glow);
+}
+.result-card-roman {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: rgba(255,255,255,0.2);
+    position: absolute;
+}
+
+/* Typing Area */
+.analysis-box {
+    background: rgba(0,0,0,0.4);
+    border-radius: 8px;
+    padding: 1.5rem;
+    min-height: 200px;
+    border-left: 4px solid var(--secondary-glow);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.typing-area {
+    white-space: pre-wrap;
+}
+
+.spinner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--secondary-glow);
+    font-style: italic;
+    animation: pulse 1.5s infinite;
+}
+
+.spin {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+@media (max-width: 600px) {
+    .cards-result-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    .result-card {
+        width: 120px;
+        height: 180px;
+    }
+}
